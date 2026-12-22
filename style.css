@@ -1,5 +1,5 @@
 /* --u is one design pixel of the 1440 px Figma page. The stage follows the window height, never grows past its design size on normal monitors, and grows again only on 4K-wide ones */
-:root{--u:calc(min(100vw,max(1000px,min(125vh,max(1440px,56vw))))/1440);--fd:min(var(--u)*80,max(0px,(100vw - var(--u)*1440)/2));--navy:#0f1d4d;--gold:linear-gradient(#fff27a,#ffd83a 40%,#ffb01f 78%,#ff9412);--lil:"Lilita One","Arial Black",sans-serif}
+:root{--u:calc(min(100vw,max(960px,min(100vh,max(1240px,48vw))))/1440);--fd:min(var(--u)*80,max(0px,(100vw - var(--u)*1440)/2));--navy:#0f1d4d;--gold:linear-gradient(#fff27a,#ffd83a 40%,#ffb01f 78%,#ff9412);--lil:"Lilita One","Arial Black",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#241a6b;-webkit-text-size-adjust:100%}
 body{position:relative;overflow-x:hidden;font-family:Rubik,"Segoe UI",sans-serif;color:#fff}
