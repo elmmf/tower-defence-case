@@ -79,7 +79,9 @@
   }
   function split() {
     const [mx, , mw] = E[who].m, [ly, lh, l0, l1] = E[who].l, x = l0 + 3 + (l1 - l0) * pos;
-    $('mm').style.clipPath = `inset(0 0 0 ${Math.min(100, Math.max(0, (x - mx) / mw * 100))}%)`;
+    /* the two pictures never overlap: colour on the left of the line, wireframe on the right */
+    const c = Math.min(100, Math.max(0, (x - mx) / mw * 100));
+    $('mm').style.clipPath = `inset(0 0 0 ${c}%)`; $('mt').style.clipPath = `inset(0 ${100 - c}% 0 0)`;
     place(mline, [x, ly, 6, lh]);
   }
   function scrub(p) {
