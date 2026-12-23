@@ -85,7 +85,7 @@
     place(mline, [x, ly, 6, lh]);
   }
   function scrub(p) {
-    const e = E[who]; bar(e.wrap ? ((p % 1) + 1) % 1 : p);
+    const e = E[who]; bar(e.wrap && mode !== 'mesh' ? ((p % 1) + 1) % 1 : p);
     if (mode === 'mesh') return split();
     const f = getFrames(who), n = e.wrap ? Math.floor(((pos + .5) % 1) * e.c) : Math.round(pos * (e.c - 1)), im = f[n];
     ++token;
