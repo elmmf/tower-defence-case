@@ -1,4 +1,5 @@
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img,video{display:block;width:100%;height:auto}
+main{overflow-x:clip}
 .vh,.nt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .top{height:var(--bar)}.in{position:relative;margin:0 auto;overflow:hidden}.sl{position:relative}.sl+.sl,.sl+.nt,.nt+.sl{margin-top:-1px}
 .hot{position:absolute;border-radius:8px}.hot:focus-visible,.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
@@ -8,7 +9,8 @@ footer{padding:36px 0 26px;font:500 14px/1.45 Rubik,"Segoe UI",sans-serif}
 /* Behance */
 [data-v=behance],[data-v=behance] .top,[data-v=behance] .end{background:#c58755 url(behance/wood.webp) 50% 0/max(100%,1400px) auto}
 [data-v=behance] .top{background-position:50% 100%;border-bottom:2px solid #140a08}
-[data-v=behance] .in{max-width:1400px}[data-v=behance] .sl{background-size:100% 100%}
+[data-v=behance] .in{max-width:1400px}[data-v=behance] .sl{background-repeat:no-repeat;background-size:1221px 100%;background-position:calc(50% - 1310px) 0,calc(50% + 1310px) 0}
+.ov{display:none;position:absolute;top:0;width:1220px;max-width:none;z-index:2;pointer-events:none}.ov.l{right:calc(50% + 700px)}.ov.r{left:calc(50% + 700px)}@media (min-width:1401px){.ov{display:block}}
 [data-v=behance] .btn{font:400 30px/1 "Lilita One","Arial Black",sans-serif;color:#27305c;box-shadow:4px 9px 10px #3a1c0880}
 [data-v=behance] .free{background:#fbeccb;transform:rotate(-1deg)}[data-v=behance] .full{background:#ffc93f;transform:rotate(.8deg)}[data-v=behance] .btn:hover{transform:translateY(-3px)}
 [data-v=behance] footer{color:#fff8ea;text-shadow:0 1px 3px #3a1c08}
