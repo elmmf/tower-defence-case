@@ -14,8 +14,10 @@ img,video,svg{display:block}ul,ol{list-style:none}button{font:inherit;color:inhe
 /* on wide screens the art melts into the side fill */
 .bg,.wmesh,.layers{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--fd),#000 calc(100% - var(--fd)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--fd),#000 calc(100% - var(--fd)),#0000)}
 .tile{height:calc(var(--u)*var(--h) + 1px)}
-.side{position:absolute;top:0;bottom:60px;width:calc((100% - var(--u)*1440)/2 + var(--fd) + 1px);background-size:100% 100%}
-.side.l{left:0;background-image:url(a/side_l18.webp?v=19)}.side.r{right:0;background-image:url(a/side_r18.webp?v=19)}
+.side{position:absolute;top:0;height:calc(var(--u)*14986);width:calc((100% - var(--u)*1440)/2 + var(--fd) + 1px);--in:calc(var(--fd) + 1px - var(--u)*80)}
+/* next to the page: its own art mirrored and melting into one colour; further out: that colour */
+.side.l{left:0;background:url(a/side_l20.webp?v=20) right var(--in) top/calc(var(--u)*800) 100% no-repeat,url(a/far_l20.webp?v=20) 0 0/100% 100%}
+.side.r{right:0;background:url(a/side_r20.webp?v=20) left var(--in) top/calc(var(--u)*800) 100% no-repeat,url(a/far_r20.webp?v=20) 0 0/100% 100%}
 :focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:14px}
 
 /* lettering with a navy outline and a gold face */
@@ -154,7 +156,7 @@ dialog button{position:absolute;right:20px;top:20px;padding:8px 22px;border-radi
 .step{position:relative;left:0;top:0;width:100%;height:calc(var(--u)*108)}.step em{left:calc(var(--u)*-14);top:calc(var(--u)*-18);width:calc(var(--u)*42);height:calc(var(--u)*42);font-size:calc(var(--u)*24);line-height:calc(var(--u)*33)}.step .th{top:calc(var(--u)*8);height:calc(var(--u)*84)}.step p{max-width:none;font-size:calc(var(--u)*17)}
 #wire .l1{width:calc(var(--u)*600)}#wire .l2{top:calc(var(--u)*172);width:calc(var(--u)*488)}
 .wknob{--u:calc(100vw/760)}.wl{font-size:calc(var(--u)*52)}
-#stats{background:url(a/band_stats.webp) center/100% 100%;padding:10px 16px 26px;text-align:center}
+#stats{background:url(a/band_stats20.webp) center/100% 100%;padding:10px 16px 26px;text-align:center}
 .eng{position:static;font-size:max(15px,2.4vw)}
 #stats ul{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 4px;margin-top:18px;--u:calc(100vw/720)}.stat{position:static;width:auto}.stat span{font-size:max(13px,2.1vw)}
 #free .l1{top:calc(var(--u)*110);width:calc(var(--u)*475)}#free .l2{top:calc(var(--u)*200);width:calc(var(--u)*756)}

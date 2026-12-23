@@ -114,6 +114,8 @@
     const at = (el, l, tp) => { el.style.left = `calc(var(--u)*${l})`; if (tp) el.style.top = `calc(var(--u)*${tp})`; };
     $('wmesh').style.clipPath = `inset(8% 0 0 ${x / 14.4}%)`;
     at($('wline'), x);
+    /* the line stops exactly at the front edge of the pedestal */
+    $('wline').style.height = `calc(var(--u)*${(836 + 201 * Math.sqrt(Math.max(0, 1 - ((x - 720) / 660) ** 2)) - 150).toFixed(1)})`;
     $('wknob').style.left = x / 14.4 + '%'; $('wknob').style.top = y / 10.45 + '%';
     at($('wt'), x - big, y); at($('ww'), x + big, y);
     $('wt').style.opacity = x < big + 180 ? 0 : 1; $('ww').style.opacity = x > 1440 - big - 200 ? 0 : 1;
