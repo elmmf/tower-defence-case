@@ -23,15 +23,15 @@
   const layer = async k => {
     let el = layers.querySelector(`[data-k=${k}]`);
     if (!el) {
-      el = await load(`a/tw_${k}.webp`);
+      el = await load(`a/tb_${k}.webp`);
       const twin = layers.querySelector(`[data-k=${k}]`); if (twin) return twin;
-      el.dataset.k = k; el.alt = `${k[0].toUpperCase() + k.slice(1)} towers on levels 1, 2 and 3 shooting at enemies on the path`;
+      el.dataset.k = k; el.alt = `${k[0].toUpperCase() + k.slice(1)} towers on levels 1, 2 and 3`;
       layers.append(el); el.getBoundingClientRect();
     }
     return el;
   };
   tiles.forEach(b => b.onclick = async () => {
-    want = b.dataset.k; press(tiles, b);
+    want = b.dataset.k; press(tiles, b); window.Road?.set(want);
     const el = await layer(want); if (el.dataset.k !== want) return;
     [...layers.children].forEach(x => x.classList.toggle('on', x === el));
   });
@@ -112,11 +112,15 @@
     const v = Math.min(1374, Math.max(66, wr.value * 1.44)), t = (v - 66) / 1308 * (K.length - 1), i = Math.min(K.length - 2, Math.floor(t)), q = t - i;
     const x = K[i][0] + (K[i + 1][0] - K[i][0]) * q, y = K[i][1] + (K[i + 1][1] - K[i][1]) * q, big = innerWidth <= 900 ? 80 : 50;
     const at = (el, l, tp) => { el.style.left = `calc(var(--u)*${l})`; if (tp) el.style.top = `calc(var(--u)*${tp})`; };
-    $('wmesh').style.clipPath = `inset(0 0 0 ${x / 14.4}%)`;
+    $('wmesh').style.clipPath = `inset(8% 0 0 ${x / 14.4}%)`;
     at($('wline'), x);
     $('wknob').style.left = x / 14.4 + '%'; $('wknob').style.top = y / 10.45 + '%';
     at($('wt'), x - big, y); at($('ww'), x + big, y);
     $('wt').style.opacity = x < big + 180 ? 0 : 1; $('ww').style.opacity = x > 1440 - big - 200 ? 0 : 1;
   };
+  /* grass ridges drift a little while the page scrolls */
+  const mixes = all('.mix').map(m => [m, [...m.querySelectorAll('.rg')]]); let q = 0;
+  const drift = () => { q = 0; for (const [m, L] of mixes) { const b = m.getBoundingClientRect(); if (b.bottom < -300 || b.top > innerHeight + 300) continue; const c = Math.max(-1, Math.min(1, (b.top + b.height / 2 - innerHeight / 2) / innerHeight * 1.4)); for (const g of L) g.style.transform = `translateY(calc(var(--u)*${(c * g.dataset.d * 9).toFixed(1)}))`; } };
+  addEventListener('scroll', () => q ||= requestAnimationFrame(drift), { passive: true }); drift();
   wr.oninput = wire; addEventListener('resize', wire); wire();
 })();
