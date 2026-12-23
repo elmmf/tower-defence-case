@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}img,video{display:block;width:100%;height:auto}
 .vh,.nt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.top{height:var(--bar)}.in{position:relative;margin:0 auto;overflow:hidden}.sl+.sl{margin-top:-1px}
+.top{height:var(--bar)}.in{position:relative;margin:0 auto;overflow:hidden}.sl{position:relative}.sl+.sl,.sl+.nt,.nt+.sl{margin-top:-1px}
 .hot{position:absolute;border-radius:8px}.hot:focus-visible,.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .end{padding:44px 20px 0;text-align:center}.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-bottom:34px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 38px;text-decoration:none;transition:transform .16s}.btn:hover{transform:translateY(-3px)}
@@ -21,14 +21,14 @@ footer{padding:36px 0 26px;font:500 14px/1.45 Rubik,"Segoe UI",sans-serif}
 [data-v=artstation] .full{color:#160d2c}[data-v=artstation] .full::before{background:linear-gradient(#ffd98a,#ffb13d)}
 [data-v=artstation] footer{color:#160d2c}
 /* phone: the small print of a picture goes under it as text */
-@media (max-width:700px){
+@media (max-width:900px){
 .nt{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
-dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}dt{flex:none}dd{text-align:right}
+.card{max-width:640px;margin:0 auto}dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}dt{flex:none}dd{text-align:right;text-wrap:balance}
 .btn{width:100%;max-width:340px}
 [data-v=behance] .nt{padding:26px 18px 30px;background:#c58755 url(behance/wood.webp) 50% 0/900px auto}
 [data-v=behance] .card{background:#fbeccb;color:#27305c;padding:18px 20px 16px;box-shadow:4px 8px 10px #3a1c0877;font:500 17px/1.35 Rubik,sans-serif}
 [data-v=behance] h2{font:400 25px/1.15 "Lilita One",sans-serif;margin-bottom:6px}[data-v=behance] dt{font:400 19px/1.3 "Lilita One",sans-serif}[data-v=behance] dl div+div{border-top:2px dashed #27305c40}
 [data-v=artstation] .nt{padding:6px 22px 30px;background:#0c071b;color:#cfc3ea;font:400 17px/1.45 Rubik,sans-serif}
-[data-v=artstation] p{margin-bottom:12px}[data-v=artstation] b{color:#fff}[data-v=artstation] dt{font:italic 900 18px/1.4 Rubik,sans-serif;text-transform:uppercase;color:#b99aff}[data-v=artstation] dl div+div{border-top:1px solid #ffffff1f}
+[data-v=artstation] h2{font:italic 900 25px/1.15 Rubik,sans-serif;text-transform:uppercase;color:#fff;margin:34px 0 8px}[data-v=artstation] p{margin-bottom:12px}[data-v=artstation] b{color:#fff}[data-v=artstation] dt{font:italic 900 18px/1.4 Rubik,sans-serif;text-transform:uppercase;color:#b99aff}[data-v=artstation] dl div+div{border-top:1px solid #ffffff1f}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
