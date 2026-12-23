@@ -15,7 +15,7 @@ img,video,svg{display:block}ul,ol{list-style:none}button{font:inherit;color:inhe
 .bg,.wmesh,.layers{-webkit-mask:linear-gradient(90deg,#0000,#000 var(--fd),#000 calc(100% - var(--fd)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--fd),#000 calc(100% - var(--fd)),#0000)}
 .tile{height:calc(var(--u)*var(--h) + 1px)}
 .side{position:absolute;top:0;bottom:60px;width:calc((100% - var(--u)*1440)/2 + var(--fd) + 1px);background-size:100% 100%}
-.side.l{left:0;background-image:url(a/side_l18.webp)}.side.r{right:0;background-image:url(a/side_r18.webp)}
+.side.l{left:0;background-image:url(a/side_l18.webp?v=19)}.side.r{right:0;background-image:url(a/side_r18.webp?v=19)}
 :focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:14px}
 
 /* lettering with a navy outline and a gold face */
