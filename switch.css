@@ -1,0 +1,26 @@
+/* switch Main / Behance / ArtStation: plain links, one place on all three pages, each page has its own skin */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:swIn .75s cubic-bezier(.6,0,.2,1)}
+@keyframes swIn{from{clip-path:circle(0 at 50% 32px)}to{clip-path:circle(150vmax at 50% 32px)}}
+.sw{position:fixed;z-index:50;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:4px;transition:transform .25s;view-transition-name:sw}
+.sw.up{transform:translate(-50%,-80px)}.sw.up:focus-within{transform:translateX(-50%)}
+.sw a{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 18px;color:inherit;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.sw a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;margin-left:-4px}
+.sw2{position:static;transform:none;view-transition-name:none;width:max-content;margin:0 auto}
+/* main */
+:root{--bar:64px}
+.sw{border-radius:16px;background:#0f1d4d;color:#fff;font:400 19px/1 "Lilita One","Arial Black",sans-serif;box-shadow:0 4px 14px #0f1d4d59}
+.sw a{border-radius:12px}.sw a:hover{background:#2a49a8}.sw [aria-current]{background:linear-gradient(#ffe45c,#ff9f1c);color:#0f1d4d}.sw [aria-current]:hover{background:linear-gradient(#ffe45c,#ff9f1c)}
+/* Behance: a paper label on the desk */
+[data-v=behance] .sw{border-radius:3px;background:#fbeccb;color:#27305c;font-size:18px;box-shadow:3px 7px 9px #3a1c0877}
+[data-v=behance] .sw a{border-radius:2px}[data-v=behance] .sw a:hover{background:#f1dcae}[data-v=behance] .sw [aria-current]{background:#ffc93f;color:#27305c}
+[data-v=behance] .sw .bk{background:#2f55b8;color:#fff8ea}[data-v=behance] .sw .bk:hover{background:#24459b}
+/* ArtStation: cut violet plates */
+[data-v=artstation] .sw{border-radius:0;background:none;box-shadow:none;gap:5px;color:#e9dfff;font:italic 800 15px/1 Rubik,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+[data-v=artstation] .sw a{position:relative;z-index:0;border-radius:0}[data-v=artstation] .sw a::before{content:"";position:absolute;z-index:-1;inset:0;transform:skewX(-10deg);border-radius:5px;background:#2b1a55;box-shadow:0 4px 14px #0008}
+[data-v=artstation] .sw a:hover::before{background:#43298a}[data-v=artstation] .sw [aria-current]{color:#160d2c;background:none}[data-v=artstation] .sw [aria-current]::before,[data-v=artstation] .sw [aria-current]:hover::before{background:#b99aff}
+[data-v=artstation] .sw .bk::before{background:#ffc15a}[data-v=artstation] .sw .bk{color:#160d2c}[data-v=artstation] .sw .bk:hover::before{background:#ffd384}
+@media (max-width:480px){.sw a{padding:0 12px;min-height:40px}.sw,[data-v=behance] .sw{font-size:16px}[data-v=artstation] .sw{font-size:13px}.sw svg{width:16px;height:16px}}
+@media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.sw{transition:none}}
