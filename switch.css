@@ -28,3 +28,6 @@
 @media (max-width:400px){.sw a{padding:0 10px}.sw svg{margin-left:-2px}[data-v=artstation] .sw{font-size:12px;gap:3px;letter-spacing:0}[data-v=behance] .sw{font-size:15px}}
 @media (max-width:350px){.sw .bk span{display:none}}
 @media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.sw{transition:none}}
+
+/* the work page: a link on computers only, four buttons do not fit a phone */
+@media (max-width:760px){.sw .cr{display:none}}
