@@ -1,5 +1,8 @@
 // Creative Pack: add a new piece here. id must never change, the decisions are stored by id.
 window.ITEMS = [
+  { id: 'ad-wave-video', group: 'Видео', type: 'video', src: 'm/ad_wave.mp4', poster: 'm/ad_wave.jpg', title: 'Реклама: Волна грибов', meta: '9:16, 30 с, со звуком',
+    note: 'Как запись экрана игры, по твоему сценарию. До финала на экране ни слова. Если что-то не так, напиши секунду и что поправить.',
+    caption: 'One more wave. Can the gate hold?\n\nEvery tower, enemy and tile here comes from one 3D pack:\n• 6 tower families, 3 levels each\n• 3 animated enemies\n• Unity, Unreal and FBX files\n\nTry the free kit first. Link in bio.\n\n#towerdefense #gamedev #indiedev #gameassets #stylized3d' },
   { id: 'reels-v2', group: 'Видео', type: 'video', src: 'm/reels_v2.mp4', poster: 'm/reels_v2.jpg', title: 'Reels: серое в цветное', meta: '9:16, 19,5 с, со звуком',
     note: 'Рилс по ТЗ. Подача презентационная, будем дорабатывать.',
     caption: 'Still building your tower defence with grey boxes?\n\nDrop in finished 3D art instead:\n• 6 tower families, 3 levels each\n• 3 animated enemies\n• 3 castle levels and 12 effects\n• Works in Unity and Unreal\n\nTry the free kit first. Link in bio.\n\n#towerdefense #gamedev #indiedev #gameassets #stylized3d' },
