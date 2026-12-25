@@ -10,8 +10,8 @@
     if (i.type === 'image') return $('div', { className: 'med' }, $('img', { src: i.src, alt: i.title, width: 1080, height: 1350 }));
     if (i.type === 'plan') return $('div', { className: 'med' }, $('ol', {}, ...i.plan.map(([t, d, q]) => $('li', {}, $('time', { textContent: t }), $('div', {}, d, ...(q ? [$('q', { textContent: q, lang: 'en' })] : []))))));
     const sl = $('div', { className: 'sl', tabIndex: 0 }, ...i.src.map((s, n) => $('img', { src: s, alt: `Слайд ${n + 1}`, width: 1080, height: 1350, loading: n ? 'lazy' : 'eager' })));
-    const n = $('span', { textContent: `1 из ${i.src.length}` }), go = d => sl.scrollBy({ left: d * sl.clientWidth, behavior: 'smooth' });
-    sl.addEventListener('scroll', () => n.textContent = `${Math.round(sl.scrollLeft / sl.clientWidth) + 1} из ${i.src.length}`, { passive: true });
+    const n = $('span', { textContent: `Слайд 1 из ${i.src.length}` }), go = d => sl.scrollBy({ left: d * sl.clientWidth, behavior: 'smooth' });
+    sl.addEventListener('scroll', () => n.textContent = `Слайд ${Math.round(sl.scrollLeft / sl.clientWidth) + 1} из ${i.src.length}`, { passive: true });
     const b = (t, l, d) => { const e = $('button', { type: 'button', textContent: t, onclick: () => go(d) }); e.setAttribute('aria-label', l); return e; };
     return $('div', { className: 'med' }, sl, $('div', { className: 'nav' }, b('←', 'Предыдущий слайд', -1), n, b('→', 'Следующий слайд', 1)));
   }
