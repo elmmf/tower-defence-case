@@ -17,7 +17,9 @@ window.QUESTIONS = [
   ['Всё вместе', '', [
     { id: 'all-ai', q: 'Где заметно, что картинку рисовала нейросеть?' },
     { id: 'all-one', q: 'Какая работа выбивается из общего стиля?', o: ['1', '2', '3', '4', '5', 'Никакая'], many: true },
-    { id: 'all-first', q: 'Если успеваем исправить только одно, что это?' }]]
+    { id: 'all-first', q: 'Если успеваем исправить только одно, что это?' }]],
+  ['Самый важный вопрос', '', [
+    { id: 'vlados', q: 'Насколько ты любишь Владоса от 1 до 10?', o: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], low: 'Ты лох' }]]
 ];
 (() => {
   const K = 'creative-pack-questions-v1', $ = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
@@ -26,6 +28,11 @@ window.QUESTIONS = [
   const open = document.getElementById('ask'), box = document.getElementById('qs'), sum = $('span', { className: 'qn' });
   const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch { } count(); };
   const count = () => { const n = all.filter(done).length; sum.textContent = `Ответов ${n} из ${all.length}`; open.querySelector('span').textContent = `${n}/${all.length}`; };
+  const dlg = $('dialog', { className: 'low' }); document.body.append(dlg);
+  function shame(q, paint) {
+    const fix = $('button', { type: 'button', textContent: 'Исправить на 10', onclick: () => { S[q.id] = { ...S[q.id], o: ['10'] }; paint(); save(); dlg.close(); } }), no = $('button', { type: 'button', className: 'no', textContent: 'Закрыть', onclick: () => dlg.close() });
+    dlg.replaceChildren($('p', { id: 'low-t', textContent: q.low }), $('div', {}, fix, no)); dlg.setAttribute('aria-labelledby', 'low-t'); dlg.showModal();
+  }
   const body = $('div', { className: 'qb' }); let k = 0;
   QUESTIONS.forEach(([name, ref, list]) => {
     const h = $('h3', { textContent: name }); body.append(h);
@@ -34,7 +41,7 @@ window.QUESTIONS = [
       const d = $('div', { className: 'qi' }), p = $('p', { id: 'q-' + q.id, textContent: `${++k}. ${q.q}` }); q.n = k; d.append(p);
       if (q.o) {
         const r = $('div', { className: 'op' + (q.pics ? ' pics' : '') }); r.setAttribute('role', 'group'); r.setAttribute('aria-labelledby', p.id);
-        const bs = q.o.map((o, n) => $('button', { type: 'button', onclick: () => { let a = (S[q.id] || {}).o || []; a = a.includes(o) ? a.filter(x => x !== o) : q.many ? [...a, o] : [o]; S[q.id] = { ...S[q.id], o: a }; paint(); save(); } }, ...(q.pics && q.pics[n] ? [$('img', { src: q.pics[n], alt: '', width: 1080, height: 1350, loading: 'lazy' })] : []), o));
+        const bs = q.o.map((o, n) => $('button', { type: 'button', onclick: () => { let a = (S[q.id] || {}).o || []; a = a.includes(o) ? a.filter(x => x !== o) : q.many ? [...a, o] : [o]; S[q.id] = { ...S[q.id], o: a }; paint(); save(); if (q.low && a.length && +a[0] < 10) shame(q, paint); } }, ...(q.pics && q.pics[n] ? [$('img', { src: q.pics[n], alt: '', width: 1080, height: 1350, loading: 'lazy' })] : []), o));
         const paint = () => bs.forEach((b, n) => b.setAttribute('aria-pressed', ((S[q.id] || {}).o || []).includes(q.o[n]))); r.append(...bs); d.append(r); paint();
       }
       const t = $('textarea', { placeholder: q.o ? 'Почему, что поправить' : 'Ответ', value: (S[q.id] || {}).t || '', rows: 2, oninput: () => { S[q.id] = { ...S[q.id], t: t.value }; save(); } }); t.setAttribute('aria-labelledby', p.id); d.append(t); body.append(d);
@@ -46,6 +53,6 @@ window.QUESTIONS = [
     try { await navigator.clipboard.writeText(t); cp.textContent = 'Скопировано'; } catch { prompt('Скопируй текст:', t); } setTimeout(() => cp.textContent = 'Скопировать ответы', 2000); } });
   box.append($('div', { className: 'qh' }, $('h2', { textContent: 'Вопросы дизайнеру' }), x), $('p', { className: 'ql', textContent: 'Ответь на то, что хочешь. Ответы хранятся только в этом браузере: в конце скопируй их и пришли в чат.' }), body, $('div', { className: 'qf' }, sum, cp));
   function toggle(v) { box.hidden = !v; document.body.classList.toggle('asking', v); open.setAttribute('aria-expanded', v); (v ? x : open).focus({ preventScroll: true }); }
-  open.onclick = () => toggle(box.hidden); addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) toggle(false); });
+  open.onclick = () => toggle(box.hidden); addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.open && !box.hidden) toggle(false); });
   count();
 })();
