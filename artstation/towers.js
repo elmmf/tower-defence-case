@@ -5,10 +5,12 @@
   const mark = () => all.forEach(b => b.setAttribute('aria-pressed', fams.every(f => f.dataset.l === b.dataset.l)));
   const put = (f, l, quiet) => {
     l = String(l); if (f.dataset.l === l) return; f.dataset.l = l;
-    f.querySelectorAll('.st img').forEach((im, i) => im.classList.toggle('on', i + 1 == l));
     f.querySelectorAll('.lvs button').forEach((b, i) => b.setAttribute('aria-pressed', i + 1 == l));
     f.querySelector('.ch').textContent = f.dataset['t' + l];
-    f.classList.remove('go'); if (!quiet) { void f.offsetWidth; f.classList.add('go'); } mark();
+    /* the old tower stays until the picture of the new one is here */
+    const ims = [...f.querySelectorAll('.st img')], im = ims[l - 1], swap = () => { if (f.dataset.l !== l) return; ims.forEach(x => x.classList.toggle('on', x === im)); f.classList.remove('go'); if (!quiet) { void f.offsetWidth; f.classList.add('go'); } };
+    if (im.complete && im.naturalWidth) swap(); else { im.loading = 'eager'; im.decode().catch(() => { }).then(swap); }
+    mark();
   };
   const wave = l => fams.forEach((f, i) => timers.push(setTimeout(() => put(f, l), still ? 0 : i * 80)));
   const stop = () => { mine = true; timers.forEach(clearTimeout); timers = []; };
