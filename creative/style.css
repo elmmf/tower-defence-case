@@ -50,3 +50,4 @@ ul{margin:0;padding-left:20px}ul li{margin:0 0 8px}
 .low p{margin:0 0 24px;font:400 clamp(60px,17vw,104px)/1 "Lilita One","Arial Black",sans-serif;text-transform:uppercase}
 .low div{display:grid;gap:10px}.low button{min-height:54px;border-radius:16px;background:#0f1d4d;color:#fff;font-weight:700}.low button:hover{background:#2a49a8}.low .no{background:none;color:#0f1d4d}.low .no:hover{background:rgba(255,255,255,.35)}
 @media (prefers-reduced-motion:no-preference){.low[open]{animation:low .35s cubic-bezier(.2,1.5,.4,1)}}@keyframes low{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.pg{aspect-ratio:4/5;overflow-y:auto;border-radius:16px;background:#4a2f1e}.pg:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}.pg a,.pg img{display:block;width:100%;height:auto}

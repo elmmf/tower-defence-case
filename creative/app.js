@@ -8,6 +8,7 @@
   function media(i) {
     if (i.type === 'video') return $('div', { className: 'med' }, $('video', { src: i.src, poster: i.poster, controls: true, playsInline: true, preload: 'none', width: 720, height: 1280 }));
     if (i.type === 'image') return $('div', { className: 'med' }, $('img', { src: i.src, alt: i.title, width: 1080, height: 1350 }));
+    if (i.type === 'page') { const p = $('div', { className: 'pg', tabIndex: 0 }, ...i.src.map((s, n) => $('a', { href: s, target: '_blank', rel: 'noopener' }, $('img', { src: s, alt: `${i.title}, часть ${n + 1}`, width: 1400, height: i.h[n], loading: n ? 'lazy' : 'eager' })))); p.setAttribute('role', 'region'); p.setAttribute('aria-label', i.title); return $('div', { className: 'med' }, p); }
     if (i.type === 'plan') return $('div', { className: 'med' }, $('ol', {}, ...i.plan.map(([t, d, q]) => $('li', {}, $('time', { textContent: t }), $('div', {}, d, ...(q ? [$('q', { textContent: q, lang: 'en' })] : []))))));
     const sl = $('div', { className: 'sl', tabIndex: 0 }, ...i.src.map((s, n) => $('img', { src: s, alt: `Слайд ${n + 1}`, width: 1080, height: 1350, loading: n ? 'lazy' : 'eager' })));
     const n = $('span', { textContent: `Слайд 1 из ${i.src.length}` }), go = d => sl.scrollBy({ left: d * sl.clientWidth, behavior: 'smooth' });
