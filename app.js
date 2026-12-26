@@ -10,6 +10,10 @@
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
   dlg.addEventListener('close', () => { film.pause(); loop.play().catch(() => {}); });
 
+  /* the talk: loads only after a click, then the browser's own controls */
+  const talk = $('talkv'), talkp = $('talkp');
+  talkp.onclick = () => { talkp.hidden = true; talk.controls = true; talk.play().catch(() => {}); talk.focus({ preventScroll: true }); };
+
   /* videos play only while they are on screen */
   const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => {
     if (on && v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; }
