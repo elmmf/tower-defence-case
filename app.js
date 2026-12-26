@@ -25,7 +25,7 @@
     if (!el) {
       el = await load(`a/tb_${k}.webp`);
       const twin = layers.querySelector(`[data-k=${k}]`); if (twin) return twin;
-      el.dataset.k = k; el.alt = `${k[0].toUpperCase() + k.slice(1)} towers on levels 1, 2 and 3`;
+      el.dataset.k = k; el.alt = `${k[0].toUpperCase() + k.slice(1)} towers at levels 1, 2 and 3`;
       layers.append(el); el.getBoundingClientRect();
     }
     return el;
