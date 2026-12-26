@@ -26,8 +26,9 @@
 @media (pointer:coarse){.sw{top:7px}.sw a{min-height:42px}}
 @media (max-width:480px){.sw a{padding:0 12px;min-height:42px}.sw,[data-v=behance] .sw{font-size:16px}[data-v=artstation] .sw{font-size:13px}.sw svg{width:16px;height:16px}}
 @media (max-width:400px){.sw a{padding:0 10px}.sw svg{margin-left:-2px}[data-v=artstation] .sw{font-size:12px;gap:3px;letter-spacing:0}[data-v=behance] .sw{font-size:15px}}
-@media (max-width:350px){.sw .bk span{display:none}}
 @media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.sw{transition:none}}
-
-/* the work page: a link on computers only, four buttons do not fit a phone */
-@media (max-width:760px){.sw .cr{display:none}}
+/* phones: four short names in one line */
+@media (max-width:760px){.sw:not(.sw2) .bk span,.sw .cr span,.sw2 .bk span{display:none}}
+@media (max-width:480px){.sw a{padding:0 9px}}
+@media (max-width:370px){.sw,[data-v=behance] .sw{font-size:14px}.sw a{padding:0 7px}[data-v=artstation] .sw{font-size:11px}[data-v=artstation] .sw a{padding:0 6px}}
+.sw a b{color:inherit;font:inherit;letter-spacing:inherit}
