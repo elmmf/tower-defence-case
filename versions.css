@@ -7,7 +7,7 @@ main{overflow-x:clip}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 38px;text-decoration:none;transition:transform .16s}.btn:hover{transform:translateY(-3px)}
 footer{padding:36px 0 26px;font:500 14px/1.45 Rubik,"Segoe UI",sans-serif}
 /* Behance */
-[data-v=behance],[data-v=behance] .top,[data-v=behance] .end{background:#c58755 url(behance/wood.webp) 50% 0/max(100%,1400px) auto}
+[data-v=behance],[data-v=behance] .top,[data-v=behance] .end{background:#644532 url(behance/wood.webp) 50% 0/max(100%,1400px) auto}
 [data-v=behance] .top{background-position:50% 100%;border-bottom:2px solid #140a08}
 [data-v=behance] .in{max-width:1400px}[data-v=behance] .sl{background-repeat:no-repeat;background-size:1221px 100%;background-position:calc(50% - 1310px) 0,calc(50% + 1310px) 0}
 .ov{display:none;position:absolute;top:0;width:1220px;max-width:none;z-index:2;pointer-events:none}.ov.l{right:calc(50% + 700px)}.ov.r{left:calc(50% + 700px)}@media (min-width:1401px){.ov{display:block}}
@@ -27,7 +27,7 @@ footer{padding:36px 0 26px;font:500 14px/1.45 Rubik,"Segoe UI",sans-serif}
 .nt{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
 .card{max-width:640px;margin:0 auto}dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}dt{flex:none}dd{text-align:right;text-wrap:balance}
 .btn{width:100%;max-width:340px}
-[data-v=behance] .nt{padding:26px 18px 30px;background:#c58755 url(behance/wood.webp) 50% 0/900px auto}
+[data-v=behance] .nt{padding:26px 18px 30px;background:#644532 url(behance/wood.webp) 50% 0/900px auto}
 [data-v=behance] .card{background:#fbeccb;color:#27305c;padding:18px 20px 16px;box-shadow:4px 8px 10px #3a1c0877;font:500 17px/1.35 Rubik,sans-serif}
 [data-v=behance] h2{font:400 25px/1.15 "Lilita One",sans-serif;margin-bottom:6px}[data-v=behance] dt{font:400 19px/1.3 "Lilita One",sans-serif}[data-v=behance] dl div+div{border-top:2px dashed #27305c40}
 [data-v=artstation] .nt{padding:6px 22px 30px;background:#0c071b;color:#cfc3ea;font:400 17px/1.45 Rubik,sans-serif}
