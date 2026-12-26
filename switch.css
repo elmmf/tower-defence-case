@@ -32,3 +32,18 @@
 @media (max-width:480px){.sw a{padding:0 9px}}
 @media (max-width:370px){.sw,[data-v=behance] .sw{font-size:14px}.sw a{padding:0 7px}[data-v=artstation] .sw{font-size:11px}[data-v=artstation] .sw a{padding:0 6px}}
 .sw a b{color:inherit;font:inherit;letter-spacing:inherit}
+/* the round button to the talk: same place on all four pages */
+.tk{position:fixed;z-index:49;right:22px;bottom:22px;display:flex;align-items:center;text-decoration:none;color:#0f1d4d;font:400 20px/1 "Lilita One","Arial Black",sans-serif;-webkit-tap-highlight-color:transparent;transition:opacity .25s,transform .25s,visibility .25s}
+.tk i{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:linear-gradient(#ffe45c,#ff9f1c);box-shadow:0 0 0 4px #0f1d4d,0 7px 16px #0f1d4d73;padding:6px;transition:transform .2s}
+.tk img{display:block;width:100%;height:100%;border-radius:50%}
+.tk svg{position:absolute;right:-5px;bottom:-5px;width:34px;height:34px;padding:7px;border-radius:50%;background:#e8382f;border:3px solid #0f1d4d;fill:#fff;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.tk b{font-weight:400;white-space:nowrap;padding:13px 40px 13px 20px;margin-right:-26px;border-radius:16px 0 0 16px;background:linear-gradient(#ffe45c,#ff9f1c);box-shadow:0 0 0 4px #0f1d4d,0 7px 16px #0f1d4d73;transform-origin:100% 50%;transition:transform .28s cubic-bezier(.3,1.2,.5,1),opacity .2s}
+.tk.min b{transform:scaleX(0);opacity:0}.tk:hover i{transform:scale(1.07)}.tk:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:50px}
+@media (hover:hover){.tk.min:hover b{transform:none;opacity:1}}
+.tk.min{pointer-events:none}.tk.min i{pointer-events:auto}
+.tk.off{opacity:0;visibility:hidden;transform:translateY(24px)}
+@media (max-width:900px){.tk{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:16px}.tk i{width:58px;height:58px;padding:4px;box-shadow:0 0 0 3px #0f1d4d,0 5px 12px #0f1d4d73}.tk svg{width:26px;height:26px;padding:5px;right:-4px;bottom:-4px}.tk b{padding:10px 30px 10px 14px;margin-right:-20px;box-shadow:0 0 0 3px #0f1d4d,0 5px 12px #0f1d4d73}}
+@media (prefers-reduced-motion:reduce){.tk,.tk i,.tk b{transition:none}}
+/* on phones the last line of the page stays above the button */
+@media (max-width:900px){footer{padding-bottom:92px!important}#xm+footer{padding-bottom:20px!important}}
+@media print{.tk{display:none}}

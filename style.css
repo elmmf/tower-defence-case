@@ -113,14 +113,6 @@ dialog::backdrop{background:#070b22db}
 dialog video{width:100%;aspect-ratio:16/9;border:6px solid #2f6bff;border-radius:22px;background:#000}
 dialog button{position:absolute;right:20px;top:20px;padding:8px 22px;border-radius:14px;border:3px solid var(--navy);background:linear-gradient(#ffe45c,#ff9f1c);color:var(--navy);font:400 20px var(--lil)}
 
-/* the talk: a wide window under the last screen, on the footer colour, same frame as the trailer */
-#talk{position:relative;background:#17321f;padding:calc(var(--u)*96) 0 calc(var(--u)*56);text-align:center}
-#talk .gold{display:inline-block;font-size:max(30px,calc(var(--u)*76));text-transform:uppercase;--o:14}
-#talk p{font-weight:600;font-size:max(16px,calc(var(--u)*24));line-height:1.35;margin:calc(var(--u)*14) auto calc(var(--u)*48);padding:0 24px;text-wrap:balance}
-.win{position:relative;width:calc(var(--u)*1354);margin:0 auto;padding:calc(var(--u)*32);border-radius:calc(var(--u)*56);background:linear-gradient(#4c8bff,#2350cf);box-shadow:0 0 0 calc(var(--u)*5) var(--navy),0 calc(var(--u)*14) calc(var(--u)*34) #0008,inset 0 calc(var(--u)*5) 0 #a9ccffe6,inset 0 calc(var(--u)*-6) 0 #173592e6}
-.win video{width:100%;height:auto;aspect-ratio:16/9;background:#0f1d4d;border-radius:calc(var(--u)*26);box-shadow:0 0 0 calc(var(--u)*5) #ffc93f}
-.win .playb{position:absolute;left:50%;top:50%;width:calc(var(--u)*200);height:calc(var(--u)*200);margin:calc(var(--u)*-100) 0 0 calc(var(--u)*-100)}
-
 /* phone and tablet: same art, controls are laid out again at a readable size */
 /* v18: copy, grass ridges, living road, finale group */
 .copy{font-weight:600;font-size:calc(var(--u)*23);line-height:1.35;color:#fff;pointer-events:none;text-wrap:pretty}.copy.c{text-align:center}#arena .copy{font-size:calc(var(--u)*22)}.copy.dk{color:var(--navy)}
@@ -178,7 +170,6 @@ dialog button{position:absolute;right:20px;top:20px;padding:8px 22px;border-radi
 .cta img{left:calc(var(--u)*735);top:calc(var(--u)*1475);width:calc(var(--u)*430);height:auto}.cta.free img{left:calc(var(--u)*275)}
 .logo2{left:calc(var(--u)*520);top:calc(var(--u)*1650);width:calc(var(--u)*400);height:auto}
 footer{font-size:max(13px,2.1vw)}
-.win .playb{width:calc(var(--u)*300);height:calc(var(--u)*300);margin:calc(var(--u)*-150) 0 0 calc(var(--u)*-150)}#talk{padding:44px 0 26px}#talk p{margin:8px auto 22px}
 dialog button{top:-50px;right:0}
 .mix .rg,#road{-webkit-mask:none;mask:none}.lvh .a{margin-left:0}
 #stage{--pd:calc(100vw/1440*76)}.copy{position:static;width:auto;font-size:max(16px,2.7vw);padding:16px var(--pd)}
