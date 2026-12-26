@@ -28,10 +28,6 @@
 .xpost{left:calc(var(--k)*1336);top:calc(var(--k)*476);width:calc(var(--k)*178);z-index:2;pointer-events:none;user-select:none}
 .xmd{z-index:2;border-radius:50% 50% 0 0/100% 100% 0 0;height:calc(var(--k)*50);background:linear-gradient(#fff,#f6f9ff);-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000);pointer-events:none}
 .xmd.t{left:calc(var(--k)*82);top:calc(var(--k)*806);width:calc(var(--k)*216)}.xmd.p{left:calc(var(--k)*1326);top:calc(var(--k)*812);width:calc(var(--k)*196)}
-.xhole{left:calc(var(--k)*1385);top:calc(var(--k)*641);width:0;height:0;z-index:4;pointer-events:none}
-.xhole::after{content:"";position:absolute;inset:calc(var(--k)*-46);border-radius:50%;border:calc(var(--k)*4) solid #ffd84a;animation:xring 1.7s ease-out infinite}
-.lit .xhole::after{display:none}
-@keyframes xring{0%{transform:scale(.55);opacity:0}30%{opacity:1}100%{transform:scale(1.25);opacity:0}}
 .xhint{z-index:4;font:400 calc(var(--k)*30)/1.12 var(--lil);text-align:center;-webkit-text-stroke:calc(var(--k)*7) var(--navy);paint-order:stroke fill;width:calc(var(--k)*230);text-wrap:balance;pointer-events:none}
 .xhint b{display:block;font-weight:400;color:#ffe45c;font-size:calc(var(--k)*36)}
 .xhint.l{left:calc(var(--k)*75);top:calc(var(--k)*106)}.xhint.r{left:calc(var(--k)*1318);top:calc(var(--k)*386)}
@@ -69,7 +65,7 @@
 .win video{border-radius:calc(var(--k)*10);box-shadow:0 0 0 calc(var(--k)*2) #ffc93f}.win .playb{width:calc(var(--k)*76);height:calc(var(--k)*76);margin:calc(var(--k)*-38) 0 0 calc(var(--k)*-38)}
 .wcap{left:calc(var(--k)*-4);top:calc(var(--k)*-13);width:calc(100% + var(--k)*8);height:calc(var(--k)*26)}
 .xtree{left:calc(var(--k)*4);top:calc(var(--k)*470);width:calc(var(--k)*244);height:calc(var(--k)*380)}.xstar{left:calc(var(--k)*96);top:calc(var(--k)*440);width:calc(var(--k)*58)}
-.xpost{left:calc(var(--k)*280);top:calc(var(--k)*630);width:calc(var(--k)*108)}.xhole{left:calc(var(--k)*309.7);top:calc(var(--k)*730)}.xhole::after{inset:calc(var(--k)*-28);border-width:calc(var(--k)*3)}
+.xpost{left:calc(var(--k)*280);top:calc(var(--k)*630);width:calc(var(--k)*108)}
 .xmd{height:calc(var(--k)*28)}.xmd.t{left:calc(var(--k)*54);top:calc(var(--k)*831);width:calc(var(--k)*144)}.xmd.p{left:calc(var(--k)*274);top:calc(var(--k)*835);width:calc(var(--k)*122)}
 .xhint{font-size:calc(var(--k)*19);-webkit-text-stroke-width:calc(var(--k)*5);width:calc(var(--k)*130)}.xhint b{font-size:calc(var(--k)*23)}.xhint.l{left:calc(var(--k)*2);top:calc(var(--k)*428);width:calc(var(--k)*96)}.xhint.r{left:calc(var(--k)*290);top:calc(var(--k)*566);width:calc(var(--k)*92)}
 .toy::before,.xplug::before{inset:calc(var(--k)*-7)}
@@ -77,4 +73,7 @@
 .qa dl{grid-template-columns:1fr;gap:calc(var(--u)*22)}.qa>h2{font-size:calc(var(--u)*46)}.qa dt{font-size:calc(var(--u)*38)}.qa dd{font-size:max(15px,calc(var(--u)*28))}
 .xend{height:calc(var(--k)*34)}
 }
-@media (prefers-reduced-motion:reduce){.xhole::after{animation:none;opacity:.9}}
+
+
+/* while the answers window is hidden the snow runs into the footer */
+.xm:has(.qa[hidden])+footer{background:#d4e2ff;color:#24408f}

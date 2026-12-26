@@ -63,11 +63,11 @@
   }
 
   /* ---------- plug and cord ---------- */
-  const P = { m: 'hang', a: Math.PI / 2, x: 0, y: 0, tx: 0, ty: 0 }, N = 18;
+  const P = { m: 'hang', a: Math.PI / 2, x: 0, y: 0, tx: 0, ty: 0 }, N = 34, TAIL = .42;
   const mid = () => C.pw * .36, inAt = () => [C.hole[0] + C.pw * .1 - C.pw * .66, C.hole[1] + C.pw * .05];
-  function ropeUp() { const [x, y, l] = C.rope; rope = [...Array(N)].map((_, i) => { const Y = y + l * i / (N - 1); return { x, y: Y, px: x, py: Y }; }); P.m = 'hang'; P.a = Math.PI / 2; }
-  function plugDown() { P.was = P.m; const e = rope[N - 1]; P.cx = P.tx = e.x + Math.cos(P.a) * mid(); P.cy = P.ty = e.y + Math.sin(P.a) * mid(); P.auto = null; if (P.m !== 'in') P.m = 'drag'; }
-  function plugMove(_, x, y) { P.tx = x; P.ty = y; if (P.m === 'in' && Math.hypot(x - C.hole[0], y - C.hole[1]) > C.pw * .62) { power(0); P.m = 'drag'; } }
+  function ropeUp() { const [x, y, l] = C.rope; P.len = l; rope = [...Array(N)].map((_, i) => { const Y = y + l * i / (N - 1); return { x, y: Y, px: x, py: Y }; }); P.m = 'hang'; P.a = Math.PI / 2 + .2; }
+  function plugDown() { P.was = P.m; const e = rope[N - 1]; P.cx = P.tx = e.x + Math.cos(P.a) * mid(); P.cy = P.ty = e.y + Math.sin(P.a) * mid(); P.auto = null; P.lock = false; if (P.m !== 'in') P.m = 'drag'; }
+  function plugMove(_, x, y) { P.tx = x; P.ty = y; if (P.m === 'in' && Math.hypot(x - C.hole[0], y - C.hole[1]) > C.pw * .62) { power(0); P.m = 'drag'; P.cx = x; P.cy = y; P.lock = true; } }
   function plugUp(_, tap) {
     if (tap && P.was === 'in') { power(0); P.m = 'hang'; const e = rope[N - 1]; e.px = e.x + 3; e.py = e.y; return; }
     if (tap) { P.auto = { t: 0, x: P.cx, y: P.cy, X: C.hole[0] - C.pw * .35, Y: C.hole[1] }; return; }
@@ -100,18 +100,25 @@
     if (P.auto) { const u = P.auto; u.t = Math.min(1, u.t + dt / .7); const e = ease(u.t); P.tx = u.x + (u.X - u.x) * e; P.ty = u.y + (u.Y - u.y) * e; }
     if (P.m === 'drag') {
       P.cx += (P.tx - P.cx) * .2; P.cy += (P.ty - P.cy) * .2; P.a += (0 - P.a) * .06;
-      if (Math.hypot(P.cx + C.pw * .5 - C.hole[0], P.cy - C.hole[1]) < C.pw * .3) { P.m = 'in'; P.auto = null; power(1); }
+      const d = Math.hypot(P.cx + C.pw * .5 - C.hole[0], P.cy - C.hole[1]); if (d > C.pw * .55) P.lock = false;
+      if (d < C.pw * .3 && !P.lock) { P.m = 'in'; P.auto = null; power(1); }
     }
-    const e = rope[N - 1], [ax, ay, len] = C.rope, seg = len / (N - 1);
-    for (let i = 1; i < N; i++) { const p = rope[i], vx = (p.x - p.px) * .992, vy = (p.y - p.py) * .992; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + G * .6 * dt * dt; }
+    const e = rope[N - 1], [ax, ay, rest] = C.rope;
+    /* the cord gives some slack when the plug is pulled, so in the socket it hangs in a loop */
+    const far = Math.hypot(e.x - ax, e.y - ay), want = P.m === 'in' ? far + C.pw * .62 : P.m === 'drag' ? Math.max(rest, far + C.pw * .3) : rest; P.len += (want - P.len) * (P.m === 'hang' ? .012 : .05); const len = P.len, seg = len / (N - 1);
+    for (let i = 1; i < N; i++) { const p = rope[i], g = P.m === 'hang' ? .986 : .98, lim = C.pw * .055, vx = clamp((p.x - p.px) * g, -lim, lim), vy = clamp((p.y - p.py) * g, -lim, lim); p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + G * .6 * dt * dt; }
     let fix = null;
-    if (P.m === 'drag') { let x = P.cx - Math.cos(P.a) * mid(), y = P.cy - Math.sin(P.a) * mid(); const d = Math.hypot(x - ax, y - ay), m = len * 1.02; if (d > m) { x = ax + (x - ax) / d * m; y = ay + (y - ay) / d * m; } fix = [x, y]; }
+    if (P.m === 'drag') { let x = P.cx - Math.cos(P.a) * mid(), y = P.cy - Math.sin(P.a) * mid(); const d = Math.hypot(x - ax, y - ay), m = C.h * .95; if (d > m) { x = ax + (x - ax) / d * m; y = ay + (y - ay) / d * m; } fix = [x, y]; }
     if (P.m === 'in') { const q = inAt(); fix = [e.x + (q[0] - e.x) * .25, e.y + (q[1] - e.y) * .25]; P.a += (0 - P.a) * .25; }
-    for (let q = 0; q < 14; q++) {
+    const ta = P.a + Math.PI - TAIL, tx = Math.cos(ta) * seg, ty = Math.sin(ta) * seg;
+    for (let q = 0; q < 26; q++) {
       rope[0].x = ax; rope[0].y = ay; if (fix) { e.x = fix[0]; e.y = fix[1]; }
       for (let i = 0; i < N - 1; i++) { const a = rope[i], b = rope[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, f = (d - seg) / d, wa = i ? (i === N - 2 ? .92 : .5) : 0, wb = i === N - 2 ? (fix ? 0 : .08) : i ? .5 : 1; a.x += dx * f * (fix && i === N - 2 ? 1 : wa); a.y += dy * f * (fix && i === N - 2 ? 1 : wa); b.x -= dx * f * wb; b.y -= dy * f * wb; }
+      /* a cord does not fold sharply; in the socket it leaves the plug along its tail */
+      for (let i = 1; i < N - 1; i++) { const a = rope[i - 1], b = rope[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, m = seg * 1.93; if (d < m) { const f = (m - d) / d * .22; if (i > 1) { a.x -= dx * f; a.y -= dy * f; } if (i < N - 2) { b.x += dx * f; b.y += dy * f; } } }
+      if (P.m === 'in') for (let i = 1; i < 3; i++) { const p = rope[N - 1 - i]; p.x += (e.x + tx * i - p.x) * .5; p.y += (e.y + ty * i - p.y) * .5; }
     }
-    if (P.m === 'hang') { const b = rope[N - 3]; let d = Math.atan2(e.y - b.y, e.x - b.x) - P.a; d = Math.atan2(Math.sin(d), Math.cos(d)); P.a += d * .12; }
+    if (P.m === 'hang') { const b = rope[N - 3]; let d = Math.atan2(e.y - b.y, e.x - b.x) + .2 - P.a; d = Math.atan2(Math.sin(d), Math.cos(d)); P.a += d * .12; }
     for (let i = bits.length; i--;) { const b = bits[i]; b.vy += 900 * dt; b.vx *= .99; b.x += b.vx * dt; b.y += b.vy * dt; if ((b.l -= dt) <= 0) bits.splice(i, 1); }
   }
 
@@ -124,11 +131,21 @@
     c.restore();
   };
   const line = (pts, w) => { c.lineCap = c.lineJoin = 'round'; for (const [q, z, o] of [['#0b2a1c', w, 0], ['#2f7a50', w * .5, -w * .16]]) { c.strokeStyle = q; c.lineWidth = z; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0] + o, p[1] + o) : c.moveTo(p[0] + o, p[1] + o)); c.stroke(); } };
+  /* the cord with the plug: a smooth curve that runs into the tail of the plug */
+  function cord() {
+    const e = rope[N - 1], t = P.a + Math.PI - TAIL, l = C.pw * .24, m = N - 5, w = C.pw * .085;
+    c.lineCap = c.lineJoin = 'round';
+    for (const [q, z, o] of [['#1b3628', w, 0], ['#33604a', w * .7, 0], ['#5a9070', w * .18, -w * .16]]) {
+      c.strokeStyle = q; c.lineWidth = z; c.beginPath(); c.moveTo(rope[0].x + o, rope[0].y);
+      for (let i = 1; i < m; i++) c.quadraticCurveTo(rope[i].x + o, rope[i].y + o, (rope[i].x + rope[i + 1].x) / 2 + o, (rope[i].y + rope[i + 1].y) / 2 + o);
+      c.bezierCurveTo(rope[m].x + o, rope[m].y + o, e.x + Math.cos(t) * l + o, e.y + Math.sin(t) * l + o, e.x + o, e.y + o); c.stroke();
+    }
+  }
   function draw() {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, 0);
     const [x0, st, y0, sg] = C.cord, l = -ox / k, r = (W - ox) / k, wind = calm ? 0 : T; let i = 0;
     /* cord with the plug, behind the garland */
-    line(rope.map(p => [p.x, p.y]), C.bw * .3);
+    cord();
     for (let n = Math.floor((l - x0) / st); x0 + n * st < r; n++) {
       const a = [x0 + n * st, y0], b = [x0 + (n + 1) * st, y0], h = sg * (n & 1 ? .82 : 1), pts = []; for (let u = 0; u <= 1.001; u += .05) pts.push(sag(a, b, h, u)); line(pts, C.bw * .26);
       const m = Math.round(st / C.gap); for (let j = 0; j < m; j++) { const u = (j + .5) / m, p = sag(a, b, h, u), id = ((n * m + j) % 5 + 5) % 5; bulb(p[0], p[1], C.bw, Math.sin(wind * 1.3 + p[0] * .02) * .07 + (u - .5) * -.18, id, Math.abs(p[0] - C.rope[0]) / C.w * .8); }
@@ -162,4 +179,5 @@
   function loop(n) { raf = 0; if (!seen) return; const d = Math.min(.05, (n - last) / 1000 || 0); last = n; acc += d; let z = 0; while (acc >= dt && z++ < 8) { step(); acc -= dt; } if (z >= 8) acc = 0; draw(); if (!calm) snow(d); raf = requestAnimationFrame(loop); }
   bulbs.onload = () => draw(); size(); let rw = innerWidth, rt; addEventListener('resize', () => { if (innerWidth === rw && innerWidth <= 900) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(size, 120); });
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }, { rootMargin: '80px' }).observe(L);
+  if (location.hostname === '127.0.0.1') window.xmTest = { toys: () => toys, P, rope: () => rope, cfg: () => C, k: () => k };
 })();
