@@ -16,8 +16,8 @@ img,video,svg{display:block}ul,ol{list-style:none}button{font:inherit;color:inhe
 .tile{height:calc(var(--u)*var(--h) + 1px)}
 .side{position:absolute;top:var(--bar,64px);height:calc(var(--u)*14986);width:calc((100% - var(--u)*1440)/2 + var(--fd) + 1px);--in:calc(var(--fd) + 1px - var(--u)*80)}
 /* next to the page: its own art mirrored and melting into one colour; further out: that colour */
-.side.l{left:0;background:url(a/side_l21.webp) right var(--in) top/calc(var(--u)*800) 100% no-repeat,url(a/far_l21.webp) 0 0/100% 100%}
-.side.r{right:0;background:url(a/side_r21.webp) left var(--in) top/calc(var(--u)*800) 100% no-repeat,url(a/far_r21.webp) 0 0/100% 100%}
+.side.l{left:0;background:url(a/side_l21.webp?v=2) right var(--in) top/calc(var(--u)*800) 100% no-repeat,url(a/far_l21.webp) 0 0/100% 100%}
+.side.r{right:0;background:url(a/side_r21.webp?v=2) left var(--in) top/calc(var(--u)*800) 100% no-repeat,url(a/far_r21.webp) 0 0/100% 100%}
 :focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:14px}
 
 /* lettering with a navy outline and a gold face */
